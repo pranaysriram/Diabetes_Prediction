@@ -5,6 +5,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 import gradio as gr
+import os
 
 # Load dataset
 
@@ -85,4 +86,9 @@ title="ProPhysio AI - Injury Prediction System",
 description="Predict athlete injury risk using sensor data."
 )
 
-interface.launch()
+port = int(os.environ.get("PORT", 7860))
+
+interface.launch(
+    server_name="0.0.0.0",
+    server_port=port
+)
